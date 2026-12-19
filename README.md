@@ -16,13 +16,15 @@ Untuk data lengkap per hadis (skema, kamus gharib, sumber dan perubahan), pakai 
 - `data/<koleksi>/g*.json`: hadis per kelompok kitab. Tiap hadis: `n` nomor, `ar` teks Arab, `id` terjemahan (kosong bila belum final), `fn` catatan kaki, `dj` derajat `[hukum, oleh, sumber]`.
 - `data/<koleksi>/nomor.json`: nomor hadis ke kitab, untuk lompat ke nomor.
 
-Terjemahan yang dimuat baru Shahih al-Bukhari no. 2491–7563 (5.083 hadis); selebihnya menyusul. Markaz Inayah tidak menilai derajat hadis sendiri.
+Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585, Muslim 4.728, Abu Dawud 4.373, Tirmidzi 3.503, Nasa'i 5.293, Ibnu Majah 4.236 hadis. Bukhari memakai terjemahan yang dimurajaah Markaz Inayah; lima kitab lain memakai terjemahan dasar (dirapikan dengan skrip) dan akan diganti hasil murajaah. Hadis yang terjemahannya menakwil sifat Allah dikosongkan dulu.
 
 ## Lisensi
 
 Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untuk dakwah dengan mencantumkan sumber "Markaz Inayah (markazinayah.com)"; tidak boleh dijual tanpa izin.
 
 ## Perubahan
+
+- v1.1.0 (19 Des 2026): terjemahan Bukhari 1–2490 (murajaah) dan terjemahan dasar lima kitab lain dimuat.
 
 - v1.0.4 (19 Des 2026): terjemahan Bukhari no. 2491–7563 dimuat (5.083 hadis, sebelumnya 211).
 
