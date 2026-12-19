@@ -18,6 +18,10 @@ Untuk data lengkap per hadis (skema, kamus gharib, sumber dan perubahan), pakai 
 
 Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585, Muslim 4.728, Abu Dawud 4.373, Tirmidzi 3.503, Nasa'i 5.293, Ibnu Majah 4.236 hadis. Bukhari memakai terjemahan yang dimurajaah Markaz Inayah; lima kitab lain memakai terjemahan dasar (dirapikan dengan skrip) dan akan diganti hasil murajaah. Hadis yang terjemahannya menakwil sifat Allah dikosongkan dulu.
 
+## Hadis Pilihan
+
+`data/pilihan/` memuat lima kitab Hadis Pilihan untuk halaman **Hadis Pilihan** (format sama, ditambah `tk` takhrij/keterangan penulis `[label, ar, id]`): al-Arba'in an-Nawawiyyah (42), Bulughul Maram (1.568), 'Umdatul Ahkam (423), al-Muharrar (1.301), al-Jam' baina ash-Shahihain al-Humaidi (3.575). Teks dan nomor mengikuti edisi tahqiq yang disebut di `data/pilihan/pengantar.json`; `dj` hanya hukum pentahqiq edisi itu. `data/pilihan/aset/` berisi logo dan huruf pembaca.
+
 ## Lisensi
 
 Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untuk dakwah dengan mencantumkan sumber "Markaz Inayah (markazinayah.com)"; tidak boleh dijual tanpa izin.
