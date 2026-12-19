@@ -16,13 +16,15 @@ Untuk data lengkap per hadis (skema, kamus gharib, sumber dan perubahan), pakai 
 - `data/<koleksi>/g*.json`: hadis per kelompok kitab. Tiap hadis: `n` nomor, `ar` teks Arab, `id` terjemahan (kosong bila belum final), `fn` catatan kaki, `dj` derajat `[hukum, oleh, sumber]`.
 - `data/<koleksi>/nomor.json`: nomor hadis ke kitab, untuk lompat ke nomor.
 
-Terjemahan yang dimuat baru 211 hadis Shahih al-Bukhari; selebihnya menyusul. Markaz Inayah tidak menilai derajat hadis sendiri.
+Terjemahan yang dimuat baru Shahih al-Bukhari no. 2491–7563 (5.083 hadis); selebihnya menyusul. Markaz Inayah tidak menilai derajat hadis sendiri.
 
 ## Lisensi
 
 Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untuk dakwah dengan mencantumkan sumber "Markaz Inayah (markazinayah.com)"; tidak boleh dijual tanpa izin.
 
 ## Perubahan
+
+- v1.0.4 (19 Des 2026): terjemahan Bukhari no. 2491–7563 dimuat (5.083 hadis, sebelumnya 211).
 
 - v1.0.2 (18 Des 2026): data/harian/bukhari/ untuk bagian Hadis hari ini di Portal Hadis (211 hadis Bukhari yang terjemahnya final, satu berkas per hadis, indeks.json berisi daftar nomor).
 
