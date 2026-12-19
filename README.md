@@ -16,7 +16,7 @@ Untuk data lengkap per hadis (skema, kamus gharib, sumber dan perubahan), pakai 
 - `data/<koleksi>/g*.json`: hadis per kelompok kitab. Tiap hadis: `n` nomor, `ar` teks Arab, `id` terjemahan (kosong bila belum final), `fn` catatan kaki, `dj` derajat `[hukum, oleh, sumber]`.
 - `data/<koleksi>/nomor.json`: nomor hadis ke kitab, untuk lompat ke nomor.
 
-Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585. Muslim 7.218. Abu Dawud 5.274. Tirmidzi 3.995. Nasa'i 5.765. Ibnu Majah 4.343 hadis. Semuanya hasil murajaah Markaz Inayah (terjemah lapis 1. koreksi lapis 2. pemeriksaan akhir).
+Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585, Muslim 7.212, Abu Dawud 5.272, Tirmidzi 3.922, Nasa'i 5.679, Ibnu Majah 4.338 hadis. Semuanya hasil murajaah Markaz Inayah: terjemah lapis 1, koreksi lapis 2, dan pemeriksaan akhir.
 
 ## Hadis Pilihan
 
@@ -27,6 +27,8 @@ Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585. Muslim 7.218. Abu
 Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untuk dakwah dengan mencantumkan sumber "Markaz Inayah (markazinayah.com)"; tidak boleh dijual tanpa izin.
 
 ## Perubahan
+
+- v1.2.1 (19 Des 2026): derajat Tirmidzi versi Muse v6 (duplikat nama penilai dirapikan, sumber berupa nama kitab dan nomor); Muslim 1527.03 ditambahkan dari cetakan; 172 catatan teknis yang terselip di kolom terjemah dibuang.
 
 - v1.2.0 (19 Des 2026): terjemah lima kitab (Muslim, Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah) diganti hasil murajaah: terjemah lapis 1 dengan koreksi lapis 2, lengkap dengan catatan kaki.
 
