@@ -28,6 +28,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.3.6 (21 Des 2026): Bukhari 5710, 5711, 6074, 6075 diberi catatan: di cetakan as-Sulthaniyyah nomor itu ditulis bersama no. 5709 dan 6073 untuk satu hadis, jadi teksnya ada di sana.
 - v1.3.5 (21 Des 2026): Muslim ditambah Mukadimah Imam Muslim, hadis no. 1–7 (sembilan riwayat), teks Arab dari cetakan at-Turkiyyah (Syamilah) dengan nomor Fu'ad 'Abdul Baqi, dan terjemahnya (terjemah baru, belum melalui murajaah lapis 2); derajat Tirmidzi 226, 391.2, 535, 651, 3011.2, 3015.2 dari al-Albani, Syu'aib al-Arnauth (cetakan ar-Risalah) dan at-Tirmidzi; derajat Abu Dawud 1216 dan 4266 dari al-Albani; dua bab pembuka Bukhari (kitab 51 dan 96) diberi keterangan tanpa judul bab. Tirmidzi 458 tetap kosong karena nomor itu tidak ada di cetakan Ahmad Syakir.
 - v1.2.1 (19 Des 2026): derajat Tirmidzi versi Muse v6 (duplikat nama penilai dirapikan, sumber berupa nama kitab dan nomor); Muslim 1527.03 ditambahkan dari cetakan; 172 catatan teknis yang terselip di kolom terjemah dibuang.
 
