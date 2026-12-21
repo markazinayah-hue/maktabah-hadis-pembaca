@@ -28,6 +28,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.3.9 (22 Des 2026): 320 catatan kaki yang belum punya tanda di terjemah kini diberi tanda setelah kata yang dijelaskannya (247 penjelasan istilah, 73 rujukan "lihat penjelasannya"); 6 tanda tanpa isi dirapikan (Muslim 1531.05, 2029.02, 2196.02, 2677.01; Ibnu Majah 1234), dengan catatan ihsha' Muslim 2677.01 dari Syarh an-Nawawi 17/5-6.
 - v1.3.8 (21 Des 2026): Tirmidzi ditambah Kitab al-'Ilal (al-'Ilal ash-Shaghir), 156 butir dari cetakan Basysyar 'Awwad Ma'ruf jilid 6 hlm. 227-257 beserta terjemahnya (bahan Muse, dicocokkan dengan Syamilah no. 642); terjemah Mukadimah Muslim 1-7 diganti hasil murajaah Muse.
 - v1.3.7 (21 Des 2026): 375 bab tanpa judul (Tirmidzi 307, Bukhari 66, Ibnu Majah 2) kini bertulis "Bab (tanpa judul di cetakan)"; Tirmidzi 458 diberi catatan bahwa nomor itu tidak ada di cetakan Ahmad Syakir.
 - v1.3.6 (21 Des 2026): Bukhari 5710, 5711, 6074, 6075 diberi catatan: di cetakan as-Sulthaniyyah nomor itu ditulis bersama no. 5709 dan 6073 untuk satu hadis, jadi teksnya ada di sana.
