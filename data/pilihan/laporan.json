@@ -9,6 +9,7 @@
   "terjemah_ditahan": [],
   "terjemah_diisi_ulang": [],
   "terjemah_koreksi_muse2": 0,
+  "ayat_tak_lengkap": 0,
   "kitab_bab": 2,
   "berkas": 1
  },
@@ -22,6 +23,7 @@
   "terjemah_ditahan": [],
   "terjemah_diisi_ulang": [],
   "terjemah_koreksi_muse2": 0,
+  "ayat_tak_lengkap": 0,
   "kitab_bab": 18,
   "berkas": 3
  },
@@ -35,6 +37,7 @@
   "terjemah_ditahan": [],
   "terjemah_diisi_ulang": [],
   "terjemah_koreksi_muse2": 0,
+  "ayat_tak_lengkap": 0,
   "kitab_bab": 20,
   "berkas": 3
  },
@@ -48,6 +51,7 @@
   "terjemah_ditahan": [],
   "terjemah_diisi_ulang": [],
   "terjemah_koreksi_muse2": 0,
+  "ayat_tak_lengkap": 0,
   "kitab_bab": 32,
   "berkas": 4
  },
@@ -311,7 +315,8 @@
    "jami-humaidi:3565<muslim:2709.01"
   ],
   "terjemah_koreksi_muse2": 832,
-  "kitab_bab": 247,
-  "berkas": 31
+  "ayat_tak_lengkap": 68,
+  "kitab_bab": 246,
+  "berkas": 19
  }
 }
