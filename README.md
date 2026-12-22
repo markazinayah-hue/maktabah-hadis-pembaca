@@ -51,3 +51,5 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 - Pembaca Syarah Kitabul Jami' v1 (22 Des 2026): kitabul-jami/pembaca-syarah-v1.txt (gzip+base64 dari HTML, placeholder __ASAL__). Satu hadis per layar, daftar isi 6 bab, hadis 1–30 dimuat dari REST WordPress, 31–131 dari berkas di folder ini.
 
 - Pembaca Syarah Kitabul Jami' v2 (22 Des 2026): mesin pembaca Hadis Pilihan v6 dengan satu koleksi 'syarah' (data di kitabul-jami/data/: matan, terjemah, derajat dari Bulughul Maram kitab 17, nomor 1–131, judul syarah). Syarah tiap hadis terbuka dan dimuat saat terlihat. v1 tetap ada sebagai cadangan.
+
+- Pembaca Syarah Kitabul Jami' v3 (22 Des 2026): pengantar kitab = Mukadimah Subulus Salam (teks Arab + terjemah, jilid 1 hlm. 73–90), dari kitabul-jami/data/mukadimah.html yang dibangun dari MUKADIMAH-SUBULUS-SALAM-v2.txt.
