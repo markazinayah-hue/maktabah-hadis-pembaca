@@ -47,3 +47,5 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 - v1.0.1 (18 Des 2026): daftar isi dibersihkan. Tanda catatan kaki "(١)" dan tanda bintang yang terselip di judul bab Bukhari, Muslim, dan Nasa'i dihapus; teks hadis 1061 yang ikut masuk ke judul bab Bukhari dipotong; rentang nomor hadis per kitab Muslim dibetulkan. Isi hadis tidak berubah.
 
 - Pembaca Hadis Pilihan v6 (22 Des 2026): mode `#syarah` (atau `#syarah-N`) membuka Syarah Kitabul Jami' langsung di Bulughul Maram Kitab 17, syarah terbuka dan dimuat saat terlihat; tombol Daftar isi di halaman pengantar; logo di kepala pembaca dihapus. v4 dan v5 tetap ada sebagai cadangan.
+
+- Pembaca Syarah Kitabul Jami' v1 (22 Des 2026): kitabul-jami/pembaca-syarah-v1.txt (gzip+base64 dari HTML, placeholder __ASAL__). Satu hadis per layar, daftar isi 6 bab, hadis 1–30 dimuat dari REST WordPress, 31–131 dari berkas di folder ini.
