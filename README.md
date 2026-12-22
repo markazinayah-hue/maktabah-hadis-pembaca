@@ -45,3 +45,5 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 - v1.0.2 (18 Des 2026): data/harian/bukhari/ untuk bagian Hadis hari ini di Portal Hadis (211 hadis Bukhari yang terjemahnya final, satu berkas per hadis, indeks.json berisi daftar nomor).
 
 - v1.0.1 (18 Des 2026): daftar isi dibersihkan. Tanda catatan kaki "(١)" dan tanda bintang yang terselip di judul bab Bukhari, Muslim, dan Nasa'i dihapus; teks hadis 1061 yang ikut masuk ke judul bab Bukhari dipotong; rentang nomor hadis per kitab Muslim dibetulkan. Isi hadis tidak berubah.
+
+- Pembaca Hadis Pilihan v6 (22 Des 2026): mode `#syarah` (atau `#syarah-N`) membuka Syarah Kitabul Jami' langsung di Bulughul Maram Kitab 17, syarah terbuka dan dimuat saat terlihat; tombol Daftar isi di halaman pengantar; logo di kepala pembaca dihapus. v4 dan v5 tetap ada sebagai cadangan.
