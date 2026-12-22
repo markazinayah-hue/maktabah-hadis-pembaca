@@ -49,3 +49,5 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 - Pembaca Hadis Pilihan v6 (22 Des 2026): mode `#syarah` (atau `#syarah-N`) membuka Syarah Kitabul Jami' langsung di Bulughul Maram Kitab 17, syarah terbuka dan dimuat saat terlihat; tombol Daftar isi di halaman pengantar; logo di kepala pembaca dihapus. v4 dan v5 tetap ada sebagai cadangan.
 
 - Pembaca Syarah Kitabul Jami' v1 (22 Des 2026): kitabul-jami/pembaca-syarah-v1.txt (gzip+base64 dari HTML, placeholder __ASAL__). Satu hadis per layar, daftar isi 6 bab, hadis 1–30 dimuat dari REST WordPress, 31–131 dari berkas di folder ini.
+
+- Pembaca Syarah Kitabul Jami' v2 (22 Des 2026): mesin pembaca Hadis Pilihan v6 dengan satu koleksi 'syarah' (data di kitabul-jami/data/: matan, terjemah, derajat dari Bulughul Maram kitab 17, nomor 1–131, judul syarah). Syarah tiap hadis terbuka dan dimuat saat terlihat. v1 tetap ada sebagai cadangan.
