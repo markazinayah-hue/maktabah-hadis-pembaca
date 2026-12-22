@@ -28,6 +28,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- Pembaca Hadis Pilihan v5 (22 Des 2026): tiap hadis Kitab al-Jami' Bulughul Maram punya bagian "Syarah Kitabul Jami'" yang dibuka dengan klik; isinya baru dimuat saat dibuka (hadis 1-30 dari halaman markazinayah.com/kitabul-jami/, hadis 31-131 dari folder kitabul-jami/ repo ini). Pembaca v4 tetap ada sebagai cadangan.
 - v1.3.9 (22 Des 2026): 320 catatan kaki yang belum punya tanda di terjemah kini diberi tanda setelah kata yang dijelaskannya (247 penjelasan istilah, 73 rujukan "lihat penjelasannya"); 6 tanda tanpa isi dirapikan (Muslim 1531.05, 2029.02, 2196.02, 2677.01; Ibnu Majah 1234), dengan catatan ihsha' Muslim 2677.01 dari Syarh an-Nawawi 17/5-6.
 - v1.3.8 (21 Des 2026): Tirmidzi ditambah Kitab al-'Ilal (al-'Ilal ash-Shaghir), 156 butir dari cetakan Basysyar 'Awwad Ma'ruf jilid 6 hlm. 227-257 beserta terjemahnya (bahan Muse, dicocokkan dengan Syamilah no. 642); terjemah Mukadimah Muslim 1-7 diganti hasil murajaah Muse.
 - v1.3.7 (21 Des 2026): 375 bab tanpa judul (Tirmidzi 307, Bukhari 66, Ibnu Majah 2) kini bertulis "Bab (tanpa judul di cetakan)"; Tirmidzi 458 diberi catatan bahwa nomor itu tidak ada di cetakan Ahmad Syakir.
