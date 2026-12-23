@@ -1,0 +1,168 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Louts Shamy";src:url(__ASAL__data/pilihan/aset/louts-shamy-bold.ttf);font-display:swap}
+:root{color-scheme:light;--bg:#f5efe6;--kertas:#fffaf2;--ink:#22261f;--redup:#6b6a5e;--aksen:#a24f10;--aksen-tua:#8a4512;--garis:#e6d6bf;--sorot:#ffe6a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--aksen)}
+.kepala{background:linear-gradient(135deg,#8a4512,#c8661c);color:#fff;padding:18px 18px 22px}
+.kepala .atas{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;max-width:1100px;margin:0 auto 10px}
+.kepala .atas a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 12px}
+.kepala h1{max-width:1100px;margin:0 auto;font-size:1.6rem}.kepala p{max-width:1100px;margin:4px auto 0;opacity:.9}
+.wadah{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+@media(max-width:820px){.wadah{grid-template-columns:1fr}.aturan{order:2}}
+form{display:flex;gap:8px;flex-wrap:wrap;background:var(--kertas);border:1px solid var(--garis);border-radius:14px;padding:12px}
+select,input,button{font:inherit;font-size:1rem;border-radius:10px;min-height:46px}
+select{border:1px solid var(--garis);padding:0 10px;background:#fff;color:var(--ink);flex:0 1 220px}
+input{border:1px solid var(--garis);padding:0 12px;flex:1 1 240px;min-width:0;background:#fff;color:var(--ink)}
+button.cari{border:0;background:var(--aksen);color:#fff;font-weight:700;padding:0 22px;cursor:pointer}button.cari:hover{background:var(--aksen-tua)}
+.contoh{font-size:.85rem;color:var(--redup);margin:8px 4px 0}.contoh button{border:0;background:none;color:var(--aksen);font:inherit;padding:0;cursor:pointer;min-height:0;text-decoration:underline}
+#info{margin:14px 4px 6px;font-weight:600}#info.muat{color:var(--redup);font-weight:400}
+.grup{margin:16px 0 6px;font-size:1rem;color:var(--aksen-tua);display:flex;justify-content:space-between;border-bottom:1px solid var(--garis);padding-bottom:4px}.grup small{color:var(--redup);font-weight:400}
+.hasil a.h{display:block;text-decoration:none;color:inherit;background:var(--kertas);border:1px solid var(--garis);border-radius:12px;padding:10px 14px;margin:8px 0}
+.hasil a.h:hover{border-color:var(--aksen)}
+.h small{display:block;color:var(--redup);font-size:.82rem}.h .ar{font-family:"Louts Shamy",serif;font-size:1.25rem;line-height:1.9;direction:rtl;text-align:right;margin:4px 0}
+.h .tr{font-size:.95rem}.h mark{background:var(--sorot);color:inherit;border-radius:3px;padding:0 1px}.h .ket{font-style:italic;color:var(--redup);font-size:.9rem}
+.lebih{width:100%;border:1px dashed var(--aksen);background:transparent;color:var(--aksen);border-radius:10px;min-height:40px;cursor:pointer;margin:4px 0 8px}
+.aturan{background:var(--kertas);border:1px solid var(--garis);border-radius:14px;padding:14px 16px;font-size:.9rem;align-self:start;position:sticky;top:12px}
+.aturan h2{font-size:1rem;margin:0 0 6px;color:var(--aksen-tua)}.aturan ol{padding-left:18px;margin:0}.aturan li{margin:5px 0}.aturan p{color:var(--redup);font-size:.82rem;margin:10px 0 0}
+.kaki{text-align:center;color:var(--redup);font-size:.8rem;padding:20px}.saring{flex:1 0 100%;font-size:.9rem}.saring summary{cursor:pointer;font-weight:600;color:var(--aksen-tua);padding:4px 2px}.kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}.kisi label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--redup)}.kisi .lebar{grid-column:1/-1}.kisi select,.kisi input{flex:none;width:100%;min-height:42px;font-size:.95rem}
+</style></head><body>
+<header class="kepala"><div class="atas"><a href="https://markazinayah.com/portal/#hadis" target="_top">‹ Portal Hadis</a><a href="https://markazinayah.com/maktabah-hadis/" target="_top">Maktabah Hadis</a></div>
+<h1>Cari Hadis</h1><p>Cari di Kutubus Sittah: per kitab atau di enam kitab sekaligus, dengan kata Arab, kata Indonesia, atau nomor hadis.</p></header>
+<div class="wadah"><main>
+<form id="f" role="search"><select id="kol" aria-label="Pilih kitab"><option value="semua">Enam kitab</option><option value="bukhari">Shahih al-Bukhari</option><option value="muslim">Shahih Muslim</option><option value="abudawud">Sunan Abu Dawud</option><option value="tirmidhi">Jami' at-Tirmidzi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibnu Majah</option></select>
+<input type="search" id="q" placeholder="Kata Arab, Indonesia, atau nomor hadis" autocomplete="off" enterkeyhint="search" aria-label="Kata yang dicari"><button class="cari" type="submit">Cari</button>
+<details class="saring" id="saring"><summary>Penyaring pencarian</summary><div class="kisi">
+<label>Cara mencari<select id="metode"><option value="otomatis">Otomatis: frasa dulu, lalu semua kata</option><option value="semua">Semua kata</option><option value="frasa">Frasa persis</option><option value="salah">Salah satu kata</option></select></label>
+<label>Cari di<select id="bagian"><option value="semua">Semua bagian</option><option value="matan">Teks hadis (Arab dan terjemah)</option><option value="catatan">Catatan kaki dan derajat</option></select></label>
+<label>Derajat menurut ulama<select id="derajat"><option value="">Semua</option><option value="shahih">Ada penilaian shahih</option><option value="hasan">Ada penilaian hasan</option><option value="dhaif">Ada penilaian dhaif, munkar, atau maudhu'</option><option value="tanpa">Tanpa penilaian per hadis</option></select></label>
+<label>Penilai<select id="penilai"><option value="">Semua ulama</option></select></label>
+<label class="lebar">Kecuali kata<input type="text" id="kec" placeholder="Hadis yang memuat kata ini tidak ditampilkan" autocomplete="off"></label>
+</div></details></form>
+<p class="contoh">Contoh: <button type="button" data-c="انما الاعمال بالنيات" lang="ar">انما الاعمال بالنيات</button> · <button type="button" data-c="semua perbuatan tergantung niatnya">semua perbuatan tergantung niatnya</button> · <button type="button" data-c="Bukhari 6418">Bukhari 6418</button> · <button type="button" data-c="Muslim 3033">Muslim 3033</button> · <button type="button" data-c="Ilal 156">Ilal 156</button></p>
+<p id="info" aria-live="polite"></p><div class="hasil" id="hasil"></div></main>
+<aside class="aturan"><h2>Aturan pencarian</h2><ol>
+<li><b>Kata Arab</b> boleh dengan atau tanpa harakat. Alif dan hamzah (أ إ آ ا), ya dan alif maqshurah (ي ى), ta marbuthah dan ha (ة ه), juga ؤ/و dan ئ/ي dianggap sama. Tatwil dan tanda baca diabaikan.</li>
+<li><b>Kata Indonesia</b> tidak membedakan huruf besar dan kecil, tanda petik, atau tanda baca.</li>
+<li><b>Cara mencari.</b> Otomatis: frasa persis dulu, bila tidak ada lalu semua kata. Bisa dipilih Semua kata, Frasa persis, atau Salah satu kata.</li>
+<li><b>Tanda khusus.</b> "dua tanda petik" untuk frasa persis, tanda minus di depan kata (-hijrah) untuk mengecualikan, dan ATAU di antara kata untuk salah satu kata.</li>
+<li><b>Potongan kata ikut cocok.</b> صبر juga menemukan الصبر dan صبرا; niat juga menemukan niatnya.</li>
+<li><b>Nomor.</b> Ketik 3033, atau nama kitab dan nomor (Bukhari 6418). Nomor bulat ikut menampilkan pecahannya (3033.01, 3033.02). Kitab al-'Ilal: Ilal 156. Angka Arab (٣٠٣٣) juga bisa.</li>
+<li><b>Derajat dan penilai</b> menyaring menurut penilaian ulama yang tercantum pada hadis itu, bukan penilaian Markaz Inayah. Shahih al-Bukhari dan Shahih Muslim umumnya tidak berpenilaian per hadis, jadi tidak muncul saat penyaring derajat dipakai.</li>
+<li><b>Urutan hasil.</b> Dikelompokkan per kitab sesuai urutan Kutubus Sittah dan nomor. Cocok di teks hadis didahulukan; yang hanya cocok di catatan kaki atau derajat diberi keterangan. Pada Salah satu kata, hadis yang memuat lebih banyak kata didahulukan.</li>
+</ol><p>Pencarian pertama di suatu kitab memuat indeksnya (1 sampai 3 MB) sekali, lalu tersimpan di peramban. Klik hasil untuk membuka hadisnya di Maktabah Hadis.</p></aside></div>
+<p class="kaki">Markaz Inayah · markazinayah.com</p>
+<script>
+// Mesin cari Maktabah Hadis (dipakai pembaca v14 dan halaman Cari Hadis). Tanpa server.
+const MC=(()=>{
+const HAR=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+const angka=t=>String(t||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);
+const nAr=t=>angka(t).replace(HAR,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A0-9]+/g,' ').trim();
+const nId=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’'`ʼ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const nIdPeta=t=>{const p=[];let o='',sp=true;t=String(t||'');for(let i=0;i<t.length;i++){const ch=t[i].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/[‘’'`ʼ]/.test(ch))continue;if(!/^[a-z0-9]$/.test(ch)){if(!sp){o+=' ';p.push(i);sp=true}continue}o+=ch;p.push(i);sp=false}return p};
+const isAr=t=>/[\u0600-\u06ff]/.test(t);
+const norm=t=>isAr(t)?nAr(t):nId(t);
+const ALIAS={bukhari:['bukhari','bukhori','al bukhari','البخاري','بخاري'],muslim:['muslim','مسلم'],abudawud:['abu dawud','abudawud','abu daud','abi dawud','ابو داود','ابي داود'],tirmidhi:['tirmidzi','tirmidhi','tirmizi','turmudzi','الترمذي','ترمذي'],nasai:['nasai','an nasai','nasa i','النسائي','نسائي'],ibnmajah:['ibnu majah','ibn majah','ibnmajah','ابن ماجه','ابن ماجة']};
+function uraiNomor(q){q=angka(q).trim();let kol=null,sisa=q;
+  luar:for(const[c,al]of Object.entries(ALIAS))for(const a of al){const re=new RegExp('^'+a.replace(/ /g,'[\\s\\-\']*')+'\\s+','i');const t=isAr(a)?q.replace(/[\u064B-\u065F\u0670]/g,''):q;if(re.test(t)&&/\d/.test(t)){kol=c;sisa=t.replace(re,'');break luar}}
+  const m=sisa.match(/^(?:no\.?\s*)?(?:(ilal|علل|العلل)[\s.\-]*)?(\d+)(?:\s*[.,\-]\s*(\d+))?$/i);
+  return m?{kol,ilal:!!m[1],a:m[2],b:m[3]||null}:null}
+function cariNomorDi(nm,p){if(p.ilal){const x='Ilal-'+(+p.a);return nm[x]!==void 0?[x]:[]}
+  if(p.b){for(const x of[p.a+'.'+p.b,p.a+'.'+p.b.padStart(2,'0'),p.a+'.'+p.b.padEnd(2,'0')])if(nm[x]!==void 0)return[x];return[]}
+  const a=String(+p.a);if(nm[a]!==void 0)return[a];return Object.keys(nm).filter(x=>x.startsWith(a+'.')).sort((x,y)=>parseFloat(x)-parseFloat(y))}
+// kueri teks: "frasa", -kecuali, ATAU/OR
+function uraiTeks(q,metode){q=angka(q);const frasa=[],kec=[];
+  q=q.replace(/-\s*["«“]([^"»”]+)["»”]/g,(_,x)=>{kec.push(x);return' '}).replace(/["«“]([^"»”]+)["»”]/g,(_,x)=>{frasa.push(x);return' '});
+  let atau=false;const kata=[];
+  for(const w of q.split(/\s+/).filter(Boolean)){if(/^(atau|or|او|أو|\|)$/i.test(w)){atau=true;continue}if(w.length>1&&w[0]==='-'){kec.push(w.slice(1));continue}kata.push(w)}
+  const N=a=>a.map(norm).filter(Boolean);
+  let m=metode||'otomatis';if(atau)m='salah';
+  return{metode:m,frasa:N(frasa),kata:N(kata),kec:N(kec),utuh:norm(kata.join(' ')),adaKutip:frasa.length>0}}
+const RE_DJ={shahih:/\b(s?hahih|sahih)\b/,hasan:/\bhasan\b/,dhaif:/\b(dhaif|daif|munkar|maudhu|syadz|matruk|palsu)\b/};
+function lolosDerajat(h,dj,pn){if(!dj&&!pn)return true;const s=h[6]||'';if(dj==='tanpa')return!s;if(!s)return false;
+  return s.split('|').some(x=>{const[hk,ol]=x.split('@');return(!dj||RE_DJ[dj].test(hk))&&(!pn||ol===pn)})}
+// rows: iterable [c,h]; h=[n,kk,i,arN,id,catN,dj]
+function jalankan(rows,u,op={}){const bagian=op.bagian||'semua';
+  const cek=(mode)=>{const out=[];
+    let syarat=mode==='frasa'?[u.utuh].concat(u.frasa):u.frasa.concat(u.kata);syarat=[...new Set(syarat.filter(Boolean))];if(!syarat.length)return out;
+    for(const[c,h]of rows){if(!lolosDerajat(h,op.derajat,op.penilai))continue;
+      h._n??=nId(h[4]);
+      const di=(t,f)=>{if(isArN(t))return f==='m'?h[3]:'';return f==='m'?h._n:(h[5]||'')};
+      let tempat=null,pos=-1,skor=0,len=0;
+      for(const f of bagian==='catatan'?['c']:bagian==='matan'?['m']:['m','c']){
+        let hit=0,p0=-1,l0=0;for(const t of syarat){const tx=di(t,f);const j=tx?tx.indexOf(t):-1;if(j>=0){hit++;if(p0<0){p0=j;l0=t.length}}}
+        const ok=mode==='salah'?hit>0:hit===syarat.length;
+        if(ok){tempat=f;pos=p0;skor=hit;len=l0;break}}
+      if(!tempat)continue;
+      if(u.kec.length&&u.kec.some(t=>(isArN(t)?h[3]:h._n+' '+(h[5]||'')).includes(t)))continue;
+      out.push([c,h,tempat,pos,len,skor,isArN(syarat[0])?'ar':'id'])}
+    return out};
+  let mode=u.metode,hasil;
+  if(mode==='otomatis'){const kalimat=u.utuh.split(' ').length>1&&!u.adaKutip;hasil=kalimat?cek('frasa'):[];mode=kalimat?'frasa':'semua';if(!hasil.length){mode='semua';hasil=cek('semua')}}
+  else hasil=cek(mode==='frasa'?'frasa':mode);
+  hasil.sort((a,b)=>(a[2]==='c')-(b[2]==='c')||(mode==='salah'?b[5]-a[5]:0));
+  return{hasil,mode}}
+const isArN=t=>/[\u0621-\u064A]/.test(t);
+function cuplik(t,peta,i,len,ar,esc){const a=Math.max(0,i-(ar?50:70)),b=i+len+(ar?70:110);
+  if(peta){const s0=peta[a]??0,s1=peta[i]??0,s2=(peta[i+len-1]??peta[peta.length-1]??0)+1,s3=(peta[Math.min(b,peta.length-1)]??t.length)+1;return `${a>0?'… ':''}${esc(t.slice(s0,s1))}<mark>${esc(t.slice(s1,s2))}</mark>${esc(t.slice(s2,s3))} …`}
+  return `${a>0?'… ':''}${esc(t.slice(a,i))}<mark>${esc(t.slice(i,i+len))}</mark>${esc(t.slice(i+len,b))} …`}
+return{angka,nAr,nId,nIdPeta,isAr,uraiNomor,cariNomorDi,uraiTeks,jalankan,cuplik}})();
+
+const ASAL='__ASAL__',MAKTABAH='https://markazinayah.com/maktabah-hadis/';
+const WLOK=(()=>{try{parent.location.href;return parent}catch(e){return window}})(),LOK=WLOK.location;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const URUT=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah'];
+const NAMA={bukhari:'Shahih al-Bukhari',muslim:'Shahih Muslim',abudawud:'Sunan Abu Dawud',tirmidhi:"Jami' at-Tirmidzi",nasai:"Sunan an-Nasa'i",ibnmajah:'Sunan Ibnu Majah'};
+const PENDEK={bukhari:'Bukhari',muslim:'Muslim',abudawud:'Abu Dawud',tirmidhi:'Tirmidzi',nasai:"Nasa'i",ibnmajah:'Ibnu Majah'};
+async function ambil(url){for(let i=0;;i++){let r;try{r=await fetch(url)}catch(e){r=null}if(r&&r.ok)return r.json();if(i>=3)throw new Error(url);await new Promise(s=>setTimeout(s,700*(i+1)))}}
+const IDX={},IDXP={},NOM={};let meta={kitab:{},penilai:[]};
+const META=ambil(ASAL+'data/cari-meta.json').then(m=>{meta=m;const s=$('penilai');for(const[o,k,n]of m.penilai){const op=document.createElement('option');op.value=k;op.textContent=`${o} (${n.toLocaleString('id-ID')})`;s.appendChild(op)}}).catch(()=>{});
+const muatIdx=c=>IDXP[c]||(IDXP[c]=ambil(`${ASAL}data/${c}/cari.json`).then(d=>(IDX[c]=d.h,d.h)).catch(e=>{delete IDXP[c];throw e}));
+const nomor=c=>NOM[c]||(NOM[c]=ambil(`${ASAL}data/${c}/nomor.json`).catch(e=>{delete NOM[c];throw e}));
+const kitabNama=(c,kk)=>{const k=meta.kitab[c]&&meta.kitab[c][kk];return k?k[1]:'Kitab '+kk};
+const tautan=(c,n)=>{n=String(n);return MAKTABAH+'#'+c+'-'+(n.startsWith('Ilal-')?'ilal-'+n.slice(5):n.replace('.','-'))};
+const OPS=['kol','metode','bagian','derajat','penilai','kec'];
+function simpanHash(){try{WLOK.history.replaceState(null,'','#'+$('kol').value+'/'+encodeURIComponent($('q').value.trim())+'/'+['metode','bagian','derajat','penilai','kec'].map(i=>encodeURIComponent($(i).value)).join('/'))}catch(e){}}
+let token=0,simpan=[],modeTerakhir='';
+async function cari(){const tk=++token,q=$('q').value.trim(),kol=$('kol').value,out=$('hasil'),info=$('info');simpanHash();
+  if(!q){info.textContent='';out.innerHTML='';return}
+  let kols=kol==='semua'?URUT:[kol];info.className='muat';
+  const pn=MC.uraiNomor(q);
+  if(pn){if(pn.ilal)kols=['tirmidhi'];else if(pn.kol)kols=[pn.kol];const r=[];
+    try{for(const c of kols){info.textContent='Mencari nomor…';const nm=await nomor(c);for(const x of MC.cariNomorDi(nm,pn))r.push([c,x,nm[x]])}}catch(e){info.textContent='Data nomor gagal dimuat. Tekan Cari lagi.';return}
+    if(tk!==token)return;await META;info.className='';
+    info.textContent=r.length?`${r.length} hadis cocok dengan nomor ${q}`:`Nomor ${q} tidak ada di ${kols.length>1?'keenam kitab':NAMA[kols[0]]}`;
+    out.innerHTML=r.map(([c,n,kk])=>`<a class="h" href="${esc(tautan(c,n))}" target="_top"><small>${esc(NAMA[c])} no. ${esc(n)} · ${esc(kitabNama(c,kk))}</small><span class="tr">Buka hadis ini di Maktabah Hadis</span></a>`).join('');return}
+  const u=MC.uraiTeks(q+' '+$('kec').value.trim().split(/\s+/).filter(Boolean).map(x=>'-'+x).join(' '),$('metode').value);
+  if(!u.utuh&&!u.frasa.length){info.textContent='Ketik kata yang lebih jelas.';out.innerHTML='';return}
+  try{let i=0;for(const c of kols){if(!IDX[c]){info.textContent=`Memuat indeks ${NAMA[c]}${kols.length>1?` (${i+1}/${kols.length})`:''}…`;await muatIdx(c);if(tk!==token)return}i++}}
+  catch(e){if(tk===token)info.textContent='Indeks pencarian gagal dimuat. Periksa sambungan lalu tekan Cari lagi.';return}
+  await META;
+  const rows=(function*(){for(const c of kols)for(const h of IDX[c])yield[c,h]})();
+  const {hasil,mode}=MC.jalankan(rows,u,{bagian:$('bagian').value,derajat:$('derajat').value,penilai:$('penilai').value});
+  if(tk!==token)return;info.className='';
+  const per={};for(const[c]of hasil)per[c]=(per[c]||0)+1;const nCt=hasil.filter(x=>x[2]==='c').length;
+  const ketMode={frasa:'frasa persis',semua:'semua kata',salah:'salah satu kata'}[mode]||'';
+  const otom=$('metode').value==='otomatis'&&mode==='semua'&&u.utuh.split(' ').length>1&&!u.adaKutip;
+  const saring=[$('derajat').value?$('derajat').selectedOptions[0].textContent.toLowerCase():'',$('penilai').value?'penilai '+$('penilai').selectedOptions[0].textContent.replace(/ \(.*/,''):''].filter(Boolean).join(', ');
+  info.textContent=hasil.length?`${hasil.length.toLocaleString('id-ID')} hadis ditemukan (${ketMode})${kols.length>1?': '+URUT.filter(c=>per[c]).map(c=>`${PENDEK[c]} (${per[c]})`).join(' · '):' di '+NAMA[kols[0]]}${saring?'. Penyaring: '+saring:''}${otom?'. Frasa persis tidak ditemukan, jadi ditampilkan hadis yang memuat semua kata itu':''}${nCt?`. ${nCt} di antaranya cocok di catatan kaki atau derajat, bukan di teks hadis`:''}.`
+    :`Tidak ditemukan di ${kols.length>1?'keenam kitab':NAMA[kols[0]]}${saring?' dengan penyaring '+saring:''}.${kols.length>1?'':' Coba pilih Enam kitab.'}${MC.isAr(q)?'':' Coba juga kata Arabnya.'}`;
+  simpan=hasil;tampil({})}
+function tampil(buka){const BAT=30;let html='';
+  for(const c of URUT){const r=simpan.filter(x=>x[0]===c);if(!r.length)continue;const n=buka[c]?r.length:Math.min(BAT,r.length);
+    html+=`<h2 class="grup">${esc(NAMA[c])} <small>${r.length.toLocaleString('id-ID')} hadis</small></h2>`;
+    html+=r.slice(0,n).map(([c1,h,tp,pos,len,skor,sk])=>{let isi;const ringkas=t=>`<div class="tr">${esc((t||'').slice(0,170))}${(t||'').length>170?' …':''}</div>`;
+      if(tp==='m'&&sk==='ar')isi=`<div class="ar" lang="ar">${MC.cuplik(h[3],null,pos,len,1,esc)}</div>${h[4]?ringkas(h[4]):''}`;
+      else if(tp==='m')isi=`<div class="tr">${MC.cuplik(h[4],MC.nIdPeta(h[4]),pos,len,0,esc)}</div>`;
+      else isi=ringkas(h[4])+`<div class="ket">Cocok di catatan kaki atau derajat</div>`;
+      const dj=h[6]?`<div class="ket">${esc(h[6].split('|').slice(0,3).map(x=>{const[a,b]=x.split('@');return a+' ('+b+')'}).join(' · '))}</div>`:'';
+      return `<a class="h" href="${esc(tautan(c1,h[0]))}" target="_top"><small>${esc(NAMA[c1])} no. ${esc(h[0])} · ${esc(kitabNama(c1,h[1]))}</small>${isi}${dj}</a>`}).join('');
+    if(n<r.length)html+=`<button class="lebih" data-lebih="${c}">Tampilkan ${r.length-n} hadis lagi dari ${esc(NAMA[c])}</button>`}
+  $('hasil').innerHTML=html}
+$('f').addEventListener('submit',e=>{e.preventDefault();cari()});
+for(const i of['kol','metode','bagian','derajat','penilai'])$(i).addEventListener('change',()=>{if($('q').value.trim())cari()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lebih],[data-c]');if(!b)return;
+  if(b.dataset.lebih){const o={};o[b.dataset.lebih]=1;tampil(o)}else{$('q').value=b.dataset.c;cari()}});
+(async()=>{const m=(LOK.hash||'').slice(1).split('/');if(m.length>1){await META;const d=x=>{try{return decodeURIComponent(x||'')}catch(e){return x||''}};
+  if(NAMA[m[0]]||m[0]==='semua')$('kol').value=m[0];$('q').value=d(m[1]);['metode','bagian','derajat','penilai','kec'].forEach((id,i)=>{const v=d(m[i+2]);if(v){$(id).value=v;$('saring').open=true}});if($('q').value)cari()}else $('q').focus()})();
+</script></body></html>

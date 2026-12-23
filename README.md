@@ -15,7 +15,8 @@ Untuk data lengkap per hadis (skema, kamus gharib, sumber dan perubahan), pakai 
 - `data/daftar.json`: daftar kitab dan bab tiap koleksi.
 - `data/<koleksi>/g*.json`: hadis per kelompok kitab. Tiap hadis: `n` nomor, `ar` teks Arab, `id` terjemahan (kosong bila belum final), `fn` catatan kaki, `dj` derajat `[hukum, oleh, sumber]`.
 - `data/<koleksi>/nomor.json`: nomor hadis ke kitab, untuk lompat ke nomor (termasuk label `Ilal-1` sampai `Ilal-156` di Tirmidzi).
-- `data/<koleksi>/cari.json`: indeks pencarian satu berkas per koleksi: `[nomor, kitab, urutan, Arab ternormalkan, terjemah, catatan dan derajat ternormalkan]`. Arab tanpa harakat dan tatwil, alif/hamzah, ya/alif maqshurah, ta marbuthah disamakan, tanda baca dibuang.
+- `data/<koleksi>/cari.json`: indeks pencarian satu berkas per koleksi: `[nomor, kitab, urutan, Arab ternormalkan, terjemah, catatan dan derajat ternormalkan, derajat@penilai]`. Arab tanpa harakat dan tatwil, alif/hamzah, ya/alif maqshurah, ta marbuthah disamakan, tanda baca dibuang.
+- `data/cari-meta.json`: nama kitab per koleksi dan daftar penilai derajat untuk halaman Cari Hadis.
 
 Terjemahan Indonesia dimuat untuk keenam kitab: Bukhari 7.585, Muslim 7.334, Abu Dawud 5.274, Tirmidzi 3.997 (ditambah 156 butir Kitab al-'Ilal), Nasa'i 5.765, Ibnu Majah 4.343 hadis. Semuanya hasil murajaah Markaz Inayah: terjemah lapis 1, koreksi lapis 2, dan pemeriksaan akhir.
 
@@ -29,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.1 (23 Des 2026): indeks pencarian memuat pasangan derajat@penilai untuk penyaring derajat dan penilai; `cari-meta.json` untuk halaman Cari Hadis (markazinayah.com/cari-hadis/).
 - v1.4.0 (23 Des 2026): indeks pencarian `cari.json` per koleksi (satu berkas, dimuat sekali) untuk pembaca Maktabah v14; label `Ilal-1` sampai `Ilal-156` masuk `nomor.json` Tirmidzi sehingga bisa dicari dan dibuka lewat tautan; 28 nomor Muslim yang tertulis desimal `.0` di data ditulis bulat seperti di `nomor.json`.
 - Pembaca Hadis Pilihan v5 (22 Des 2026): tiap hadis Kitab al-Jami' Bulughul Maram punya bagian "Syarah Kitabul Jami'" yang dibuka dengan klik; isinya baru dimuat saat dibuka (hadis 1-30 dari halaman markazinayah.com/kitabul-jami/, hadis 31-131 dari folder kitabul-jami/ repo ini). Pembaca v4 tetap ada sebagai cadangan.
 - v1.3.9 (22 Des 2026): 320 catatan kaki yang belum punya tanda di terjemah kini diberi tanda setelah kata yang dijelaskannya (247 penjelasan istilah, 73 rujukan "lihat penjelasannya"); 6 tanda tanpa isi dirapikan (Muslim 1531.05, 2029.02, 2196.02, 2677.01; Ibnu Majah 1234), dengan catatan ihsha' Muslim 2677.01 dari Syarh an-Nawawi 17/5-6.
