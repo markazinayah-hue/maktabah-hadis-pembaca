@@ -646,19 +646,27 @@ window.MIDalil = (function () {
   const LEWAT = /kesalahpahaman|syubhat|keliru|kekeliruan|bantahan|tashih|mitos|referensi|daftar pustaka|rujukan|kosakata|takhrij|kumpulan riwayat|biografi perawi|pertanyaan|evaluasi|kuis|catatan kaki|bacaan terkait/i;
   /* buang kurung pembungkus saja; kurung di dalam rujukan tetap utuh */
   const sumber = t => { t = t.trim().replace(/\.$/, ''); return /^\([^()]*(\([^()]*\)[^()]*)*\)$/.test(t) ? t.slice(1, -1) : t; };
+  /* Penjaga dalil: hadis yang sedang dikritik di artikelnya tidak boleh menjadi poster seolah-olah sahih. */
+  const RIW = '(hadi[ts]s?|hadis|sanad|riwayat|atsar|perawi|rawi|derajat|status(nya)?|lafaz|redaksi)', CACAT = '(lemah|cacat|bermasalah|terputus|gugur|tertolak|ditolak|diingkari|tidak kuat|tidak benar|tidak valid|tidak (dapat|bisa) (dijadikan|diterima|dipakai)|tidak berdasar)', LEMAH = new RegExp("\\bd[h]?a.?[ie]+f\\b|\\bdla.?if|\\bma[uw]d[hl]?u|\\b(hadi[ts]s?|riwayat|kisah|dialog)[^.]{0,40}\\bpalsu|dipalsukan|pemalsu|pendusta|\\bm[uo]n[gk]+ar\\b(?= (al|hadi|menurut|dan|\\())|\\bmatruk|\\bbatil\\b|\\bsya?[dz]{1,2}\\b|mursal|munqa[th]+i|tidak (ada yang )?s[h]?ahih|tidak ada (satu pun )?(asal|dasar|sanad|hadi)|tidak memiliki (asal|dasar|sanad)|tidak (ditemukan|dijumpai)|l[aā] a[sṣ]h?la|" + RIW + '[^.]{0,90}' + CACAT + '|' + CACAT + '[^.]{0,60}' + RIW, 'i'), KRITIK = /takhrij|tashih|meneliti|benarkah|benar(-| )?tidakkah|kesahihan|kritik|derajat hadi|status hadi|hadi[ts]s?(-hadi[ts]s?)? (yang )?(lemah|palsu|da.?if|dha.?if|maudhu|populer|tidak)|(lemah|palsu|da.?if|dha.?if)|koreksi|meluruskan/i, KUAT = /Bukhari|Muslim|Muttafaq/i;
+  const isiBlok = x => [x.teks, x.p, x.sub, x.tr, x.src].filter(Boolean).join(' ');
+  function meragukan(b, i, x, art, seluruh) {
+    if (x.jenis === 'Al-Qur’an' || /^\(?\s*(QS|Q\.S)/i.test(x.src || '')) return false; let t = [b.judul, x.src || '', i ? isiBlok(b.isi[i - 1]) : ''].join(' . '); for (let n = i + 1; n < b.isi.length && b.isi[n].t !== 'dalil'; n++) t += ' . ' + isiBlok(b.isi[n]);
+    if (LEMAH.test(t)) return true; if (KUAT.test(x.src || '')) return false; return KRITIK.test(art.judul) || (!x.src && LEMAH.test(seluruh));
+  }
   function olah(html, art) {
-    const s = MIPilah.bagian(html), bab = s.bab.filter(b => !LEWAT.test(b.judul)), kut = [], dal = [], poi = [], oleh = art.judul;
+    let tahan = 0;
+    const s = MIPilah.bagian(html), bab = s.bab.filter(b => !LEWAT.test(b.judul)), kut = [], dal = [], poi = [], oleh = art.judul, seluruh = s.bab.map(b => b.judul + ' . ' + b.isi.map(isiBlok).join(' . ')).join(' . ');
     bab.forEach(b => {
       const grup = {}; b.isi.forEach((x, i) => {
-        if (x.t === 'faedah' || x.t === 'p') { const k = MIPilah.kalimat(x.teks), nx = b.isi[i + 1], bersambung = nx && nx.t === 'p' && SAMBUNG.test(nx.teks); if (!x.antar) k.forEach((q, n) => { const lanjut = k[n + 1]; if (q.length < 45 || q.length > 210 || !/[.!]$/.test(q) || /["“”«:]/.test(q) || ULANG.test(q) || /\b(tersebut|di atas|berikut|artikel|pembahasan|menurut|menjelaskan|mengatakan|berpendapat|diriwayatkan|ditanya|bertanya|menceritakan|menyebut|menyebutkan|mengemukakan|tulisan ini|riwayat|no\.|hlm)\b/i.test(q)) return; if (lanjut ? SAMBUNG.test(lanjut) : bersambung) return; kut.push({ j: 'kutipan', teks: q, oleh, _n: x.t === 'faedah' ? 0 : 1 }); }); }
-        else if (x.t === 'dalil' && (x.tr || x.ar)) { const tr = x.tr.replace(/^(Terjemah(an)?(nya)?|Artinya)\s*:\s*/i, ''), doa = /^[“"]?Ya (Allah|Rabb)/.test(tr); dal.push({ j: 'dalil', label: doa ? 'Doa' : x.jenis, ar: x.ar, tr, src: sumber(x.src), _bab: b.judul }); }
+        if (x.t === 'faedah' || x.t === 'p') { const k = MIPilah.kalimat(x.teks), nx = b.isi[i + 1], bersambung = nx && nx.t === 'p' && SAMBUNG.test(nx.teks); if (!x.antar && !(KRITIK.test(art.judul) && !/penutup|kesimpulan|faedah|nasihat|sikap|pelajaran|bimbingan|amalan/i.test(b.judul))) k.forEach((q, n) => { const lanjut = k[n + 1]; if (q.length < 45 || q.length > 210 || !/[.!]$/.test(q) || /["“”«:]/.test(q) || ULANG.test(q) || /\b(tersebut|di atas|berikut|artikel|pembahasan|menurut|menjelaskan|mengatakan|berpendapat|diriwayatkan|ditanya|bertanya|menceritakan|menyebut|menyebutkan|mengemukakan|tulisan ini|riwayat|no\.|hlm)\b/i.test(q)) return; if (lanjut ? SAMBUNG.test(lanjut) : bersambung) return; kut.push({ j: 'kutipan', teks: q, oleh, _n: x.t === 'faedah' ? 0 : 1 }); }); }
+        else if (x.t === 'dalil' && (x.tr || x.ar)) { if (/^و?الله( تعالى)? ا?أ?علم/.test(x.ar.replace(/[\u064B-\u0652\u0670]/g, '').trim())) return; if (meragukan(b, i, x, art, seluruh)) { tahan++; return; } const tr = x.tr.replace(/^(Terjemah(an)?(nya)?|Artinya)\s*:\s*/i, ''), doa = /^[“"]?Ya (Allah|Rabb)/.test(tr); dal.push({ j: 'dalil', label: doa ? 'Doa' : x.jenis, ar: x.ar, tr, src: sumber(x.src), _bab: b.judul }); }
         else if (x.t === 'butir') { let t = x.p; if (/\?$/.test(t)) { if (x.sub && x.sub.length < 150) t = x.sub; else return; } if (t.length > 185 || /:$/.test(t)) return; const kel = x.kel || b.judul; (grup[kel] = grup[kel] || []).push(t); }
       });
       Object.keys(grup).forEach(k => { const a = grup[k]; if (a.length < 2) return; for (let i = 0; i < a.length; i += 5) { let q = a.slice(i, i + 5); if (a.length - i === 6) q = a.slice(i, i += 6); if (q.length > 1 || i === 0) poi.push({ j: 'poin', judul: k.replace(/[:.]$/, ''), butir: q.join('\n') }); } });
     });
     kut.sort((a, b) => a._n - b._n);
     const pj = d => d.ar.length + d.tr.length, layak = dal.filter(d => pj(d) < 1100).sort((a, b) => (pj(a) > 520) - (pj(b) > 520) || (a.label === 'Perkataan ulama') - (b.label === 'Perkataan ulama') || !a.src - !b.src);
-    return { kutipan: kut.slice(0, 24), dalil: layak, poin: poi, urut: bab, _dal: dal };
+    return { kutipan: kut.slice(0, 24), dalil: layak, poin: poi, urut: bab, _dal: dal, tahan };
   }
   function korsel(d, art) {
     const [a, ...z] = art.judul.split(/:\s+/), o = [{ j: 'sampul', label: 'Artikel', judul: a, sub: z.join(': '), oleh: 'Markaz Inayah' }], isi = [];
@@ -743,7 +751,7 @@ window.MIDalil = (function () {
   async function buka(id, diam) {
     $('ckabar').textContent = 'Membuka artikel…';
     try { let a; if (DEMO) a = DEMO.find(x => x.id === id); else { const r = await fetch(API + '/' + id + '?_fields=id,title,link,content'); if (!r.ok) throw 0; const p = await r.json(); a = { id, judul: bersih(p.title.rendered), url: p.link, html: p.content.rendered }; }
-      const ok = pasang({ id, judul: a.judul, url: a.url }, a.html); $('ckabar').textContent = ok ? '' : 'Artikel ini tidak memuat kutipan yang bisa dijadikan poster. Silakan pilih artikel lain.'; if (ok && !diam) { gulir(); if (!DEMO) history.replaceState(history.state, '', '#artikel-' + id); }
+      const ok = pasang({ id, judul: a.judul, url: a.url }, a.html); const th = st.art && st.art.id === id && st.data ? st.data.tahan : 0; $('ckabar').textContent = !ok ? 'Artikel ini tidak memuat kutipan yang bisa dijadikan poster. Silakan pilih artikel lain.' : th ? th + ' hadis atau riwayat dari artikel ini tidak ditawarkan sebagai poster, karena derajatnya dikritik atau sedang dibahas di artikelnya.' : ''; if (ok && !diam) { gulir(); if (!DEMO) history.replaceState(history.state, '', '#artikel-' + id); }
     } catch (e) { $('ckabar').textContent = 'Artikel belum bisa dibuka. Periksa jaringan, lalu coba lagi.'; }
   }
   let urut = 0, jeda; const tampil = l => { $('hasil').replaceChildren(...l.map(p => { const a = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = p.judul; b.onclick = () => buka(p.id); a.append(b); return a; })); $('hasil').hidden = !l.length; };
