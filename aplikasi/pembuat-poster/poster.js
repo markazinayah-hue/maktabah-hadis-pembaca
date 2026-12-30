@@ -697,7 +697,7 @@ window.MIDalil = (function () {
     const [W, H] = UK[st.ukuran], h = gambar($('kanvas'), modelnya(p), p, W, H, ...urutan(st.i), Math.min(1, (window.devicePixelRatio || 1) * 460 / W));
     $('kanvas').setAttribute('aria-label', 'Pratinjau poster: ' + rapi(p.judul || p.teks || p.tr || ''));
     $('awas').textContent = h.penuh ? 'Tulisannya terlalu panjang untuk ukuran ini, jadi ada yang terpotong. Ringkas isinya, pilih ukuran 9:16, atau pilih isi lain.' : '';
-    $('nav').hidden = st.hal.length < 2; $('pos').textContent = st.i + 1 + ' dari ' + st.hal.length; $('hapus').hidden = st.hal.length < 3;
+    $('nav').hidden = st.hal.length < 2; $('pos').textContent = $('pos2').textContent = st.i + 1 + ' dari ' + st.hal.length; $('nav2').hidden = $('nav').hidden; $('sumber').textContent = $('nama').textContent; $('sumber').hidden = !$('nama').textContent; segarMini(); $('hapus').hidden = st.hal.length < 3;
     $('unduh').textContent = st.hal.length > 1 ? 'Unduh semua (' + st.hal.length + ' gambar PNG)' : 'Unduh PNG'; $('satu').hidden = st.hal.length < 2;
     document.querySelectorAll('#po-model button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === modelnya(p).id)); clearTimeout(jedaMini); jedaMini = setTimeout(mini, tunda ? 700 : 60);
   }
@@ -745,7 +745,11 @@ window.MIDalil = (function () {
     const d = olah(html, art); st.art = art; st.data = d; const j = ['dalil', 'kutipan', 'poin'].find(k => d[k].length); $('nama').textContent = art.judul;
     if (!j) { st.data = null; jenis('kajian'); return false; } jenis(st.jenis !== 'kajian' && (st.jenis === 'korsel' || (d[st.jenis] || []).length) ? st.jenis : j); return true;
   }
-  const gulir = () => $('nama').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const halus = e => e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), gulir = () => halus($('jenis').closest('.kotak'));
+  /* bilah kecil di bawah layar: hasil tetap terlihat selama mengatur, poster penuh ada di akhir */
+  const BM = document.createElement('button'); BM.type = 'button'; BM.id = 'mi-poster-mini'; BM.hidden = true; BM.innerHTML = '<canvas aria-hidden="true"></canvas><span><strong>Lihat dan unduh</strong><small></small></span><i aria-hidden="true">↓</i>'; document.body.append(BM); BM.onclick = () => { halus($('hasilp')); $('hasilp').focus({ preventScroll: true }); };
+  const segarMini = () => { const a = $('kanvas'), c = BM.firstChild, k = 2 * Math.min(84 / a.width, 118 / a.height); c.width = Math.round(a.width * k); c.height = Math.round(a.height * k); c.style.width = c.width / 2 + 'px'; c.getContext('2d').drawImage(a, 0, 0, c.width, c.height); BM.querySelector('small').textContent = $('awas').textContent ? 'Ada tulisan yang terpotong' : st.hal.length > 1 ? 'Slide ' + (st.i + 1) + ' dari ' + st.hal.length : 'Hasilnya langsung berubah di sini'; };
+  if (window.IntersectionObserver) { let kerja = 0, hasil = 0; const o = new IntersectionObserver(l => { l.forEach(x => { if (x.target.id === 'po-hasilp') hasil = x.isIntersecting; else kerja = x.isIntersecting || x.boundingClientRect.top < 0; }); BM.hidden = !kerja || hasil; }, { rootMargin: '0px 0px -110px 0px' }); o.observe($('jenis').closest('.kotak')); o.observe($('hasilp')); }
 
   /* ---------- ambil artikel ---------- */
   async function buka(id, diam) {
@@ -913,7 +917,7 @@ window.MIDalil = (function () {
   $('berkas').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const i = new Image(); i.onload = () => { const k = Math.min(1, 2160 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); st.foto = c; st.latar = ''; segarLatar(); URL.revokeObjectURL(i.src); if (st.m.k !== 'foto') st.m = FOTO[0]; $('gfoto').hidden = false; isiLatar(); lukis(); }; i.onerror = () => { $('fkabar').textContent = 'Gambarnya tidak bisa dibuka. Pilih JPG atau PNG.'; }; i.src = URL.createObjectURL(f); }; $('gfile').onclick = () => $('berkas').click();
   daftarModel();
   $('gelap').oninput = e => { st.gelap = +e.target.value; lukis(1); }; $('besar').oninput = e => { st.besar = e.target.value / 100; lukis(1); }; $('qr').onchange = e => { st.qr = e.target.checked; lukis(); };
-  const pindah = d => { st.i = (st.i + d + st.hal.length) % st.hal.length; if (st.jenis === 'paket') daftar(); segar('warna', warnanya(kini())); kolom(); lukis(); }; $('mundur').onclick = () => pindah(-1); $('maju').onclick = () => pindah(1);
+  const pindah = d => { st.i = (st.i + d + st.hal.length) % st.hal.length; if (st.jenis === 'paket') daftar(); segar('warna', warnanya(kini())); kolom(); lukis(); }; $('mundur').onclick = () => pindah(-1); $('maju').onclick = () => pindah(1); $('mundur2').onclick = $('mundur').onclick; $('maju2').onclick = $('maju').onclick;
   $('hapus').onclick = () => { st.hal.splice(st.i, 1); st.i = Math.min(st.i, st.hal.length - 1); kolom(); lukis(); }; $('ulang').onclick = () => susun(1);
   const tab = [...document.querySelectorAll('#po-tab button')]; tab.forEach(b => { b.onclick = () => { tab.forEach(c => c.setAttribute('aria-pressed', c === b)); ['p-artikel', 'p-dalil', 'p-momen', 'p-tulis'].forEach((x, i) => { $(x).hidden = b !== tab[i]; }); }; });
   $('cari').oninput = () => { clearTimeout(jeda); jeda = setTimeout(cari, 350); }; $('jadikan').onclick = tulis;
