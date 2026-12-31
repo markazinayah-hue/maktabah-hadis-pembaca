@@ -822,7 +822,7 @@ window.MIPptx = (function () {
         if (e.r) b.rectRadius = Math.min(e.r, e.w / 2, e.h / 2) / IN;
         s.addShape(e.t === 'bulat' ? 'ellipse' : e.t === 'bintang' ? 'star8' : e.r ? 'roundRect' : 'rect', b);
       });
-      if (d.catatan) s.addNotes(d.catatan + '\n\n' + LB.dari + o.url);
+      if (d.catatan) s.addNotes(d.catatan + (MIIdentitas.resmi() || !MIIdentitas.MEREK.test(o.url) ? '\n\n' + LB.dari + o.url : ''));
       susunan.push(daftar);
     });
     const Z = await JSZip.loadAsync(await P.write({ outputType: 'arraybuffer' }));
