@@ -30,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.4 (1 Jan 2027): catatan ringkasan buatan AI pada Abu Dawud 3806 (hanya memuat separuh keterangan 'Aunul Ma'bud tentang daging kuda) dihapus; hadis tidak berubah.
 - v1.4.3 (1 Jan 2027): 496 catatan kaki yang belum punya tanda di terjemah Muslim, Abu Dawud, Tirmidzi, Nasa'i, dan Ibnu Majah kini diberi tanda setelah kata yang dijelaskannya; 8 catatan kerja pemeriksa dihapus; 11 catatan dirapikan; 23 catatan ditahan untuk murajaah ustadz. Indeks cari diperbarui. Berkas untuk jsDelivr ada di cabang `data-cdn` (satu commit per kitab; jangan dihapus).
 - v1.4.2 (23 Des 2026): 12 catatan kaki tanpa tanda diberi tanda setelah istilah yang dijelaskannya (cocok satu tempat di terjemah, skrip tanda2). 527 catatan kaki lain masih tanpa tanda karena istilahnya tidak muncul apa adanya di terjemah; daftarnya untuk murajaah.
 - v1.4.1 (23 Des 2026): indeks pencarian memuat pasangan derajat@penilai untuk penyaring derajat dan penilai; `cari-meta.json` untuk halaman Cari Hadis (markazinayah.com/cari-hadis/).
