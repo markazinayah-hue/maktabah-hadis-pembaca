@@ -1,23 +1,30 @@
 /* Pembuat PPT Markaz Inayah (markazinayah.com/materi-ppt/). Jangan disunting langsung. */
 /* Logo dan tulisan bawah pilihan pengunjung. Dipakai bersama Pembuat PPT, PDF, dan Poster (kunci mi-identitas); hanya disimpan di perangkat pengunjung. */
 window.MIIdentitas = window.MIIdentitas || (function () {
-  const KUNCI = 'mi-identitas', ASLI = 'markazinayah.com', q = { logo: 'markaz', kaki: ASLI, gb: '', r: 1, ASLI };
+  const KUNCI = 'mi-identitas', ASLI = 'markazinayah.com', MEREK = /markaz\W*inayah/i, s = { logo: 'markaz', kaki: ASLI };
+  /* Nama dan logo Markaz hanya untuk isi asli situs yang tidak diubah (31 Des 2026). Pengaman ini jangan dihapus.
+     asli(): isi masih sama dengan sumbernya. bersih(): tidak ada tulisan tambahan pengguna. tim: penulis situs yang sedang masuk. */
+  const q = { gb: '', r: 1, ASLI, MEREK, asli: () => false, bersih: () => true, segar: () => {},
+    get tim() { return !!document.getElementById('wp-admin-bar-new-content'); },
+    resmi: () => q.tim || !!q.asli(), boleh: () => q.tim || !!q.asli() && !!q.bersih() && (s.kaki === ASLI || !s.kaki),
+    get logo() { return s.logo === 'markaz' && !q.boleh() ? 'tanpa' : s.logo; }, set logo(v) { s.logo = v; },
+    get tulisan() { return s.kaki; }, get kaki() { return !q.resmi() && MEREK.test(s.kaki) ? '' : s.kaki; }, set kaki(v) { s.kaki = v; } };
   try { const o = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (o) { if (typeof o.kaki === 'string') q.kaki = o.kaki.slice(0, 80); if (/^data:image\/png;base64,/.test(o.gb || '')) { q.gb = o.gb; q.r = +o.r || 1; } if (o.logo === 'tanpa' || (o.logo === 'sendiri' && q.gb)) q.logo = o.logo; } } catch (e) { /* setelan rusak atau penyimpanan dimatikan: pakai bawaan */ }
-  q.bawaan = () => q.logo === 'markaz' && q.kaki === ASLI;
-  q.simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ logo: q.logo, kaki: q.kaki, gb: q.gb, r: q.r })); } catch (e) { /* penuh: tetap berlaku sampai laman ditutup */ } };
+  q.bawaan = () => s.logo === 'markaz' && s.kaki === ASLI;
+  q.simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ logo: s.logo, kaki: s.kaki, gb: q.gb, r: q.r })); } catch (e) { /* penuh: tetap berlaku sampai laman ditutup */ } };
   q.unggah = f => new Promise((y, t) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { const k = Math.min(1, 660 / i.width, 300 / i.height), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); q.gb = c.toDataURL('image/png'); q.r = c.width / c.height; q.logo = 'sendiri'; URL.revokeObjectURL(u); q.simpan(); y(); }; i.onerror = () => { URL.revokeObjectURL(u); t(new Error('logo')); }; i.src = u; });
   /* ukuran logo sendiri di dalam kotak w x h */
   q.muat = (w, h) => { const l = Math.min(w, h * q.r); return [l, l / q.r]; };
   /* kotak pilihan */
   q.panel = (wadah, ubah) => {
     const el = (t, o) => Object.assign(document.createElement(t), o), baris = el('div', { className: 'mi-id-b' }), berkas = el('input', { type: 'file', accept: 'image/*', hidden: true }), ganti = el('button', { type: 'button', textContent: 'Ganti berkas logo', className: 'mi-id-g' }), kabar = el('p', { className: 'mi-id-k' }), lb = el('label', { textContent: 'Tulisan di bagian bawah' }), tulis = el('input', { type: 'text', maxLength: 80, value: q.kaki, placeholder: 'Nama masjid, akun, atau kosongkan', id: wadah.id + '-kaki' }), dua = el('div', { className: 'mi-id-b' });
-    kabar.setAttribute('role', 'status'); berkas.setAttribute('aria-label', 'Pilih berkas logo'); lb.htmlFor = tulis.id; baris.setAttribute('role', 'group'); baris.setAttribute('aria-label', 'Logo'); let jeda;
-    const segar = () => { [...baris.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === q.logo)); ganti.hidden = q.logo !== 'sendiri'; }, selesai = () => { segar(); q.simpan(); ubah(); };
+    kabar.setAttribute('role', 'status'); berkas.setAttribute('aria-label', 'Pilih berkas logo'); lb.htmlFor = tulis.id; const catatan = el('p', { className: 'mi-id-k', textContent: 'Logo Markaz hanya tersedia untuk isi asli dari situs Markaz Inayah yang tidak diubah dan tidak ditambahi tulisan sendiri. Untuk isi ini, pakai logo sendiri atau tanpa logo.' }); baris.setAttribute('role', 'group'); baris.setAttribute('aria-label', 'Logo'); let jeda;
+    const segar = () => { [...baris.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === q.logo)); ganti.hidden = q.logo !== 'sendiri'; catatan.hidden = q.boleh(); if (baris.children[0]) baris.children[0].hidden = !q.boleh(); if (dua.children[0]) dua.children[0].hidden = !q.resmi(); if (document.activeElement !== tulis) tulis.value = q.kaki; }, selesai = () => { segar(); q.simpan(); ubah(); };
     [['markaz', 'Logo Markaz'], ['tanpa', 'Tanpa logo'], ['sendiri', 'Logo sendiri']].forEach(([v, n]) => { const b = el('button', { type: 'button', textContent: n }); b.dataset.v = v; b.onclick = () => { if (v === 'sendiri' && !q.gb) return berkas.click(); q.logo = v; selesai(); }; baris.append(b); });
     ganti.onclick = () => berkas.click(); berkas.onchange = async () => { const f = berkas.files[0]; berkas.value = ''; if (!f) return; try { await q.unggah(f); kabar.textContent = ''; selesai(); } catch (e) { kabar.textContent = 'Logonya tidak bisa dibuka. Pilih PNG atau JPG.'; } };
     tulis.oninput = () => { q.kaki = tulis.value.trim(); q.simpan(); clearTimeout(jeda); jeda = setTimeout(ubah, 450); };
     [['Tulisan asli', ASLI], ['Kosongkan', '']].forEach(([n, v]) => { const b = el('button', { type: 'button', textContent: n }); b.onclick = () => { q.kaki = tulis.value = v; selesai(); }; dua.append(b); });
-    wadah.append(baris, ganti, berkas, kabar, lb, tulis, dua, el('p', { className: 'mi-id-c', textContent: 'Pilihan ini diingat di perangkat Anda dan berlaku juga di Pembuat PPT, PDF, dan Poster. Logo PNG berlatar bening hasilnya paling rapi.' })); segar();
+    wadah.append(baris, catatan, ganti, berkas, kabar, lb, tulis, dua, el('p', { className: 'mi-id-c', textContent: 'Pilihan ini diingat di perangkat Anda dan berlaku juga di Pembuat PPT, PDF, dan Poster. Logo PNG berlatar bening hasilnya paling rapi. Isi yang ditulis atau diubah pengguna bukan tanggung jawab Markaz Inayah.' })); q.segar = segar; segar();
   };
   return q;
 })();
@@ -662,7 +669,7 @@ window.MIModel = (function () {
       return { latar: 'dalil', el: e };
     }
     /* penutup: bacaan terkait, ajakan menyebarkan, QR dan tombol */
-    const q = m.t, mx = q.mx || 84, lb = W - mx * 2, y0 = q.mx ? 84 : 50, jg = 22, kw = Math.round((lb - jg) * .55), kh = lb - jg - kw, h1 = q.mx ? 290 : 322, y1 = y0 + h1 + jg, h2 = 206, e = [], ada = d.terkait.length, xk = ada ? mx + kw + jg : mx, wk = ada ? kh : lb;
+    const sah = MIIdentitas.resmi(), kotakS = sah || !MIIdentitas.MEREK.test(d.url), q = m.t, mx = q.mx || 84, lb = W - mx * 2, y0 = !kotakS ? 190 : q.mx ? 84 : 50, jg = 22, kw = Math.round((lb - jg) * .55), kh = lb - jg - kw, h1 = q.mx ? 290 : 322, y1 = y0 + h1 + jg, h2 = 206, e = [], ada = sah ? d.terkait.length : 0, xk = ada ? mx + kw + jg : mx, wk = ada ? kh : lb;
     if (ada) {
       e.push(K(mx, y0, kw, h1, q.a, { r: 14, garis: q.bg, tebal: 2, a: 1 }), T(mx + 28, y0 + 18, kw - 56, 42, L.terkait, { s: 29, f: m.f.j, b: 1, c: q.ai, a: 1, nama: 'Bacaan Terkait' }));
       const tb = (h1 - 84) / ada; let s = 22; while (s > 14 && d.terkait.some(t => tinggi(t.judul, m.f.b, 0, s, kw - 92) > tb - 6)) s--;
@@ -672,11 +679,13 @@ window.MIModel = (function () {
       T(xk + 24, y0 + 20, wk - 48, 84, 'مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ', { s: muat('مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ', AR, 0, wk - 48, 84, 42, 24, 1.7, 1), f: AR, c: q.bj, al: 'center', va: 'middle', rtl: 1, lh: 1.7, a: 2, nama: 'Hadis' }),
       T(xk + 34, y0 + 112, wk - 68, 100, L.had, { s: 22, f: m.f.b, c: q.bi, al: 'center', va: 'middle', a: 2, nama: 'Terjemah hadis' }),
       T(xk + 34, y0 + h1 - 92, wk - 68, 70, L.sebar, { s: 22, f: m.f.b, b: 1, c: q.bj, al: 'center', va: 'middle', a: 2, nama: 'Ajakan' }));
+    if (kotakS) {
     const link = d.url.replace(/^https?:\/\//, ''), sl = muat(link, m.f.b, 0, lb - 250, 54, 21, 14);
     e.push(K(mx, y1, lb, h2, q.b, { r: 14, a: 3 }), K(mx + 14, y1 + h2 - 7, lb - 28, 7, q.bg, { a: 3 }), K(mx + 24, y1 + 20, 160, 160, '#ffffff', { r: 8, a: 3 }), G(mx + 32, y1 + 28, 144, 144, qr(d.url), 'Kode QR menuju artikel', { a: 3 }),
       T(mx + 212, y1 + 18, lb - 240, 38, d.sendiri ? L.buat : L.baca, { s: 27, f: m.f.j, b: 1, c: q.bj, a: 3, nama: 'Baca di situs' }), T(mx + 212, y1 + 58, lb - 240, 56, link, { s: sl, f: m.f.b, c: q.bi, tautan: d.url, a: 3, nama: 'Alamat artikel' }));
-    [[L.ustadz, 'https://markazinayah.com/tanya-fatwa/'], [L.medsos, 'https://markazinayah.com/medsos-markaz-inayah/']].forEach((b, k) => { const bx = mx + 212 + k * 210; e.push(K(bx, y1 + 128, 192, 48, q.b, { r: 24, garis: q.bg, tebal: 2, a: 3 }), T(bx, y1 + 128, 192, 48, b[0], { s: 21, f: m.f.b, b: 1, c: q.bj, al: 'center', va: 'middle', tautan: b[1], a: 3, nama: 'Tombol' })); });
-    e.push(T(mx, y1 + h2 + 8, lb, 26, L.jaga, { s: 17, f: m.f.b, i: 1, c: q.n, al: 'center', nama: 'Catatan' }));
+    if (sah) [[L.ustadz, 'https://markazinayah.com/tanya-fatwa/'], [L.medsos, 'https://markazinayah.com/medsos-markaz-inayah/']].forEach((b, k) => { const bx = mx + 212 + k * 210; e.push(K(bx, y1 + 128, 192, 48, q.b, { r: 24, garis: q.bg, tebal: 2, a: 3 }), T(bx, y1 + 128, 192, 48, b[0], { s: 21, f: m.f.b, b: 1, c: q.bj, al: 'center', va: 'middle', tautan: b[1], a: 3, nama: 'Tombol' })); });
+    }
+    e.push(T(mx, kotakS ? y1 + h2 + 8 : y0 + h1 + 16, lb, 26, L.jaga, { s: 17, f: m.f.b, i: 1, c: q.n, al: 'center', nama: 'Catatan' }));
     return { latar: 'tutup', el: e };
   }
   const W = 1280, qrSimpan = {};
@@ -792,7 +801,7 @@ window.MIPptx = (function () {
   async function buat(m, data, o) {
     const cermin = data[0].bhs === 'ar', LB = MIBahasa.ambil(data[0].bhs);
     const P = new PptxGenJS(); P.defineLayout({ name: 'MI', width: 1280 / IN, height: 720 / IN }); P.layout = 'MI';
-    P.title = o.judul; P.author = 'Markaz Inayah'; P.company = 'markazinayah.com'; P.theme = cermin ? { headFontFace: MIModel.AR, bodyFontFace: MIModel.AR } : { headFontFace: m.f.j, bodyFontFace: m.f.b }; if (cermin) P.rtlMode = true;
+    P.title = o.judul; if (MIIdentitas.resmi()) { P.author = 'Markaz Inayah'; P.company = 'markazinayah.com'; } else P.author = P.company = ''; P.theme = cermin ? { headFontFace: MIModel.AR, bodyFontFace: MIModel.AR } : { headFontFace: m.f.j, bodyFontFace: m.f.b }; if (cermin) P.rtlMode = true;
     for (const v of ['sampul', 'isi', 'dalil', 'tutup']) P.defineSlideMaster({ title: 'MI ' + v, background: { data: await MILatar.gambar(m.id, v, 1600, cermin) } });
     await MIHiasan.siapkan(data);
     const susunan = [];
@@ -956,7 +965,7 @@ window.MIEkspor = (function () {
       objek(p, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</G ${p + 1} 0 R>>>>/Contents ${p + 2} 0 R${an.length ? '/Annots[' + an.map(q => q.s).join('') + ']' : ''}>>`);
       objek(p + 1, [`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`, b, '\nendstream']); objek(p + 2, `<</Length ${isi.length}>>stream\n${isi}\nendstream`);
     }
-    objek(no, `<</Title${hex(judul)}/Author${hex('Markaz Inayah')}/Creator${hex('markazinayah.com/materi-ppt')}>>`); const x = pj;
+    objek(no, `<</Title${hex(judul)}${MIIdentitas.resmi() ? '/Author' + hex('Markaz Inayah') + '/Creator' + hex('markazinayah.com/materi-ppt') : ''}>>`); const x = pj;
     tulis(`xref\n0 ${no + 1}\n0000000000 65535 f \n` + [...Array(no).keys()].map(i => String(ofs[i + 1]).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size ${no + 1}/Root 1 0 R/Info ${no} 0 R>>\nstartxref\n${x}\n%%EOF`);
     return new Blob(bag, { type: 'application/pdf' });
   }
@@ -981,7 +990,7 @@ window.MIEkspor = (function () {
         b.push(par(lari(x.teks, {}), { al: 'both' })); }); });
     const dalam = dft.length <= 26 ? 2 : 1, di = dft.filter(x => x.lv <= dalam), fc = t => `<w:r><w:fldChar w:fldCharType="${t}"/></w:r>`;
     if (di.length > 2) b.splice(tempat, 0, par(lari(LB.isi, { b: 1, s: 26, sc: 34, c: '154C3C' }), { jaga: 1 }), ...di.map((x, i) => par((i ? '' : fc('begin') + `<w:r><w:instrText xml:space="preserve"> TOC \\o "1-${dalam}" \\h \\z \\u </w:instrText></w:r>` + fc('separate')) + `<w:hyperlink w:anchor="${x.nm}" w:history="1">${lari(x.t, {})}</w:hyperlink>` + (i === di.length - 1 ? fc('end') : ''), { gaya: 'TOC' + x.lv })));
-    b.push(par(lari(LB.dari + art.url, { s: 18, c: '6C7D76', sc: 22 }), { al: 'center' }));
+    if (art.id || art.luar) b.push(par(lari(LB.dari + art.url, { s: 18, c: '6C7D76', sc: 22 }), { al: 'center' }));
     const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', CT = 'application/vnd.openxmlformats-officedocument.wordprocessingml.', Z = new JSZip();
     Z.file('[Content_Types].xml', X + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${CT}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${CT}styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${CT}numbering+xml"/></Types>`);
     Z.file('_rels/.rels', X + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`);
@@ -1046,7 +1055,7 @@ window.MILembar = (function () {
   function halaman(bl, tinggi) { const h = [[]]; let y = 0; bl.forEach((b, i) => { const pg = () => tinggi[Math.min(h.length - 1, 1)], butuh = b.h + (b.jaga && bl[i + 1] ? bl[i + 1].h : 0); if (y && y + butuh > pg()) { h.push([]); y = 0; if (b.sela) return; } h[h.length - 1].push({ b, y }); y += b.h; }); h.sisa = tinggi[Math.min(h.length - 1, 1)] - y; return h; }
 
   async function buat(art, data, o) {
-    const bhs = data[0].bhs, ar = bhs === 'ar', LB = MIBahasa.ambil(bhs), d0 = data[0], ID = MIIdentitas, logo = ID.logo === 'tanpa' ? null : await MIEkspor.muatGambar(ID.logo === 'sendiri' && ID.gb ? ID.gb : MILogo.warna), adaQr = !art.sendiri || art.luar, bab = kumpul(data);
+    const bhs = data[0].bhs, ar = bhs === 'ar', LB = MIBahasa.ambil(bhs), d0 = data[0], ID = MIIdentitas, logo = ID.logo === 'tanpa' ? null : await MIEkspor.muatGambar(ID.logo === 'sendiri' && ID.gb ? ID.gb : MILogo.warna), adaQr = art.luar || !art.sendiri && ID.resmi(), bab = kumpul(data);
     await Promise.all(['700 20px Lora', '400 20px Carlito', '700 20px Carlito', 'italic 400 20px Carlito', '400 20px Amiri', '700 20px Amiri'].map(f => document.fonts.load(f, 'aسم').catch(() => 0)));
     const jd = teks([{ t: d0.judul || art.judul, b: 1 }], { s: ar ? 25 : (d0.judul || '').length > 70 ? 18 : 21, f: ar ? 'a' : 'j', al: 'center', c: HJ, rtl: ar, lh: ar ? 1.45 : 1.24 }), ket = [d0.sub, [d0.pemateri && LB.bersama + d0.pemateri, d0.acara].filter(Boolean).join('  •  '), d0.penulis].filter(Boolean).map(t => teks([{ t }], { s: ar ? 13.5 : 11.5, f: ar ? 'a' : 'b', al: 'center', c: '#8f6418', rtl: ar, lh: ar ? 1.5 : 1.35 }));
     const atas = 84 + jd.h + ket.reduce((a, q) => a + q.h, 0) + 12, tinggi = [PH - KAKI - atas, PH - KAKI - 46]; let hal, t; for (t of TINGKAT) {
@@ -1177,8 +1186,11 @@ window.MISunting = function (o) {
   $('sunting').onclick = () => { const p = $('edit'); if (!p.hidden) { p.hidden = true; $('sunting').setAttribute('aria-expanded', 'false'); return; } if (!data.length) return; p.hidden = false; sunting.tampil(); };
   $('panggung').onclick = e => { if (!data.length || e.target.closest('a')) return; const u = e.target.closest('.u'); sunting.ketuk(u ? u.textContent : ''); };
   addEventListener('beforeunload', e => { if (sunting.ada()) if (!terunduh) e.preventDefault(); });
-  let antre = 0;
+  let antre = 0, merek = '';
+  /* logo dan nama Markaz ikut hilang begitu isinya diubah, dan kembali bila isinya dikembalikan */
+  MIIdentitas.asli = () => !!(art && art.id && !art.sendiri && !sunting.ada()); MIIdentitas.bersih = () => !$('pemateri').value.trim() && !$('acara').value.trim();
   async function tampil(n, cara) {
+    const mk = MIIdentitas.logo + '|' + MIIdentitas.kaki; MIIdentitas.segar(); if (mk !== merek) { merek = mk; kotak.forEach(k => { k.versi = null; mini(k); }); }
     const no = ++antre; i = Math.max(0, Math.min(data.length - 1, n)); const s = await gambarSlide(m, data[i], i, data.length); if (no !== antre) return;
     const w = penuh ? $('bingkai') : $('panggung'), lama = w.lastElementChild; [...w.children].forEach(c => { if (c !== lama) c.remove(); });
     w.append(s); skala(w); putar = cara === 'diam' ? { maju: () => false } : MIGerak.mainkan(s, gerak(), !!$('ketuk').value); MIGerak.pindah(lama, s, cara === 'maju' ? pindah() : 'tanpa'); $('posisi').textContent = 'Slide ' + (i + 1) + ' dari ' + data.length; $('pos2').textContent = 'Slide ' + (i + 1) + '/' + data.length; kecil(cara); if (sunting.buka()) if (cara !== 'diam') sunting.pindah(); if (sunting.buka()) sunting.ingatkan(kepanjangan());
