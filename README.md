@@ -30,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.8 (1 Jan 2027): 67 catatan kaki kata sulit pada 50 hadis Shahih al-Bukhari (antara no. 2 dan 2468), maknanya dicocokkan ke Fathul Bari oleh AI (belum dimurajaah ustadz); matan tidak berubah, terjemah hanya ditambah penanda.
 - v1.4.7 (1 Jan 2027): terjemah Shahih Muslim 2111.01 dibetulkan: dzarrah di situ semut kecil (an-Nawawi), bukan biji-bijian; lafaznya disamakan dengan Bukhari 5953 dan 7559. Matan tidak berubah.
 - v1.4.6 (1 Jan 2027): catatan bersumber kitab lain (selain 'Aunul Ma'bud) dicocokkan ke syarahnya oleh AI (belum dimurajaah ustadz): 7 diperbaiki (Muslim 2111.01, 2635.01; Ibnu Majah 2683, 2809, 3360; Nasa'i 2370, 4099), 6 rujukan silang diarahkan ke nomor yang benar, 3 rujukan kosong dan 1 entri rusak (Bukhari 3315) dihapus; matan dan terjemah tidak berubah.
 - v1.4.5 (1 Jan 2027): 175 catatan Abu Dawud yang menyebut 'Aunul Ma'bud dicocokkan ke kitabnya (oleh AI, belum dimurajaah ustadz): 38 diperbaiki sesuai kitab, 2 yang tidak ditemukan dihapus (993, 1013); matan dan terjemah tidak berubah.
