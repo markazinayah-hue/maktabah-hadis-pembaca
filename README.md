@@ -30,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.6 (1 Jan 2027): catatan bersumber kitab lain (selain 'Aunul Ma'bud) dicocokkan ke syarahnya oleh AI (belum dimurajaah ustadz): 7 diperbaiki (Muslim 2111.01, 2635.01; Ibnu Majah 2683, 2809, 3360; Nasa'i 2370, 4099), 6 rujukan silang diarahkan ke nomor yang benar, 3 rujukan kosong dan 1 entri rusak (Bukhari 3315) dihapus; matan dan terjemah tidak berubah.
 - v1.4.5 (1 Jan 2027): 175 catatan Abu Dawud yang menyebut 'Aunul Ma'bud dicocokkan ke kitabnya (oleh AI, belum dimurajaah ustadz): 38 diperbaiki sesuai kitab, 2 yang tidak ditemukan dihapus (993, 1013); matan dan terjemah tidak berubah.
 - v1.4.4 (1 Jan 2027): catatan ringkasan buatan AI pada Abu Dawud 3806 (hanya memuat separuh keterangan 'Aunul Ma'bud tentang daging kuda) dihapus; hadis tidak berubah.
 - v1.4.3 (1 Jan 2027): 496 catatan kaki yang belum punya tanda di terjemah Muslim, Abu Dawud, Tirmidzi, Nasa'i, dan Ibnu Majah kini diberi tanda setelah kata yang dijelaskannya; 8 catatan kerja pemeriksa dihapus; 11 catatan dirapikan; 23 catatan ditahan untuk murajaah ustadz. Indeks cari diperbarui. Berkas untuk jsDelivr ada di cabang `data-cdn` (satu commit per kitab; jangan dihapus).
