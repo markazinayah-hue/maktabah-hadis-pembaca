@@ -30,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.10 (1 Jan 2027): terjemah Shahih al-Bukhari no. 1707, 1716–1718: jilal = kain penutup unta, bukan pelana.
 - v1.4.9 (1 Jan 2027): 189 catatan kaki arti kata pada 167 hadis Shahih al-Bukhari no. 1–2490 (Fathul Bari; ditulis AI, belum dimurajaah ustadz).
 - v1.4.8 (1 Jan 2027): 67 catatan kaki kata sulit pada 50 hadis Shahih al-Bukhari (antara no. 2 dan 2468), maknanya dicocokkan ke Fathul Bari oleh AI (belum dimurajaah ustadz); matan tidak berubah, terjemah hanya ditambah penanda.
 - v1.4.7 (1 Jan 2027): terjemah Shahih Muslim 2111.01 dibetulkan: dzarrah di situ semut kecil (an-Nawawi), bukan biji-bijian; lafaznya disamakan dengan Bukhari 5953 dan 7559. Matan tidak berubah.
