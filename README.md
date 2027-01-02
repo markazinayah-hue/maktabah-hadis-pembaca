@@ -30,6 +30,7 @@ Data: CC BY-NC 4.0, lihat [LICENSE-DATA.md](LICENSE-DATA.md). Boleh dipakai untu
 
 ## Perubahan
 
+- v1.4.12 (2 Jan 2027): 38 hadis di enam kitab dibetulkan setelah catatan kaki dibaca ulang (arti kata yang salah, ejaan, satu sisa catatan kerja AI dihapus; ditulis AI, belum dimurajaah ustadz).
 - v1.4.11 (1 Jan 2027): 258 catatan istilah Arab pada 229 hadis Shahih al-Bukhari no. 1–2490.
 - v1.4.10 (1 Jan 2027): terjemah Shahih al-Bukhari no. 1707, 1716–1718: jilal = kain penutup unta, bukan pelana.
 - v1.4.9 (1 Jan 2027): 189 catatan kaki arti kata pada 167 hadis Shahih al-Bukhari no. 1–2490 (Fathul Bari; ditulis AI, belum dimurajaah ustadz).
